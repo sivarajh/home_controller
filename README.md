@@ -65,6 +65,37 @@ configuration is stored locally in your browser.
 > TLS). Over plain HTTP (e.g. on your LAN) an HTTP Home Assistant URL works
 > fine.
 
+## Deploying to GitHub Pages
+
+The repository ships with a GitHub Actions workflow
+(`.github/workflows/deploy.yml`) that builds the app and publishes it to
+GitHub Pages on every push to the default branch (or manually via **Actions →
+Deploy to GitHub Pages → Run workflow**). The first run enables Pages for the
+repository automatically; the site is served at
+`https://<user>.github.io/home_controller/`.
+
+### Optional connection defaults via secrets
+
+You can pre-configure the deployed app through repository secrets
+(**Settings → Secrets and variables → Actions → New repository secret**):
+
+| Secret | Effect |
+| --- | --- |
+| `VITE_HA_URL` | Pre-fills the Home Assistant URL on the setup screen. |
+| `VITE_HA_TOKEN` | Together with `VITE_HA_URL`, makes the app connect automatically with no setup step. |
+
+Both are optional — without them the app shows the setup screen and each
+browser stores its own connection settings.
+
+> ⚠️ **Security:** GitHub Pages sites are public, and anything provided via
+> `VITE_*` variables is embedded in the published JavaScript bundle.
+> **Setting `VITE_HA_TOKEN` means anyone who finds your Pages URL can extract
+> a working Home Assistant token.** Setting only `VITE_HA_URL` is reasonably
+> safe (it reveals your HA address but no credentials); leave the token
+> secret unset unless you fully understand the exposure. Since Pages is
+> HTTPS, your Home Assistant URL must also be HTTPS (see the mixed content
+> note above).
+
 ### CORS
 
 Home Assistant's WebSocket API accepts cross-origin connections by default,

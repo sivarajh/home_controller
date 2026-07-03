@@ -2,7 +2,7 @@ import { useState } from 'react'
 import SetupScreen from './components/SetupScreen'
 import Dashboard from './components/Dashboard'
 import { useHomeAssistant } from './hooks/useHomeAssistant'
-import { loadConfig, saveConfig } from './ha/config'
+import { envPrefill, loadConfig, saveConfig } from './ha/config'
 import type { HAConfig } from './ha/types'
 import './App.css'
 
@@ -28,7 +28,7 @@ export default function App() {
   if (!config || showSettings || ha.status === 'error') {
     return (
       <SetupScreen
-        initial={config}
+        initial={config ?? envPrefill()}
         error={ha.status === 'error' ? ha.statusDetail || 'Connection failed' : undefined}
         onSave={handleSave}
         onCancel={config && ha.status !== 'error' ? () => setShowSettings(false) : undefined}

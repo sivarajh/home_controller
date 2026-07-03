@@ -68,11 +68,15 @@ configuration is stored locally in your browser.
 ## Deploying to GitHub Pages
 
 The repository ships with a GitHub Actions workflow
-(`.github/workflows/deploy.yml`) that builds the app and publishes it to
-GitHub Pages on every push to the default branch (or manually via **Actions →
-Deploy to GitHub Pages → Run workflow**). The first run enables Pages for the
-repository automatically; the site is served at
-`https://<user>.github.io/home_controller/`.
+(`.github/workflows/deploy.yml`) that builds the app and publishes it to the
+`gh-pages` branch on every push to the default branch (or manually via
+**Actions → Deploy to GitHub Pages → Run workflow**). On public repositories
+GitHub enables Pages automatically when the `gh-pages` branch first appears;
+the site is served at `https://<user>.github.io/home_controller/`.
+
+If the site doesn't come up after the first run, enable it once under
+**Settings → Pages → Build and deployment → Deploy from a branch →
+`gh-pages`**.
 
 ### Optional connection defaults via secrets
 
